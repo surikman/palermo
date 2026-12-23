@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-version="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palermo</title>
+<meta name="description" content="The Mafia party game without a moderator: every player on their own phone, or one phone passed around.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" id="themeColor" content="#14172e">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Palermo">
+<link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body>
+<main id="app"><noscript>
+<p>This game needs JavaScript.</p>
+<p lang="sk">Táto hra potrebuje JavaScript.</p>
+<p lang="ru">Для этой игры нужен JavaScript.</p>
+</noscript></main>
+<dialog id="sheet"></dialog>
+
+<script src="js/vendor/peerjs.min.js?v=1"></script>
+<script src="js/vendor/qrcode.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+<script src="js/engine.js?v=1"></script>
+<script src="js/net.js?v=1"></script>
+<script src="js/sound.js?v=1"></script>
+<script src="js/art.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  // Reload once a new version is installed, but never in the middle of a game.
+  var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if(!hadController || reloaded || document.body.dataset.screen!=="home") return;
+    reloaded = true; location.reload();
+  });
+}
+</script>
+</body>
+</html>
